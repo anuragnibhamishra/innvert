@@ -4,6 +4,7 @@ import {
   ScanLine, Sparkles, SunMoon, Zap,
 } from 'lucide-react'
 import SiteNav, { type InfoPageSlug } from './SiteNav'
+import { handleAppNavigation } from '../utils/navigation'
 
 const featureCards = [
   {
@@ -182,7 +183,7 @@ function Callout({ icon: Icon, title, body }: { icon: typeof LockKeyhole; title:
           <h2 className="mt-4 text-xl font-medium tracking-tight text-neutral-100 sm:text-2xl">{title}</h2>
           <p className="mt-2 text-sm leading-6 text-neutral-400">{body}</p>
         </div>
-        <a href="/" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-200 px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-white">
+        <a href="/" onClick={handleAppNavigation} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-neutral-200 px-5 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-white">
           Open INNVERT <ArrowRight className="size-4" />
         </a>
       </div>
@@ -210,9 +211,9 @@ export default function InfoPage({ page }: { page: InfoPageSlug }) {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-neutral-600 sm:flex-row sm:items-center sm:justify-between">
           <span className="tracking-[0.18em]">INNVERT · READ BEYOND THE LIGHT</span>
           <nav aria-label="Footer navigation" className="flex gap-4">
-            <a href="/features" className="transition-colors hover:text-neutral-300">Features</a>
-            <a href="/privacy" className="transition-colors hover:text-neutral-300">Privacy</a>
-            <a href="/about" className="transition-colors hover:text-neutral-300">About</a>
+            <a href="/features" onClick={handleAppNavigation} className="transition-colors hover:text-neutral-300">Features</a>
+            <a href="/privacy" onClick={handleAppNavigation} className="transition-colors hover:text-neutral-300">Privacy</a>
+            <a href="/about" onClick={handleAppNavigation} className="transition-colors hover:text-neutral-300">About</a>
             <a href="https://github.com/innvert/innvert" target="_blank" rel="noreferrer" className="transition-colors hover:text-neutral-300">GitHub</a>
           </nav>
         </div>

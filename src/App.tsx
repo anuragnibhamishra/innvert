@@ -20,8 +20,19 @@ import type { JumpRequest, PageTone, ThemeId, Zoom } from './types'
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4]
 
 export default function App() {
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
-  const page = pathname.slice(1)
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+  useEffect(() => {
+    const updatePathname = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', updatePathname)
+    window.addEventListener('app:navigate', updatePathname)
+    return () => {
+      window.removeEventListener('popstate', updatePathname)
+      window.removeEventListener('app:navigate', updatePathname)
+    }
+  }, [])
+
+  const normalizedPathname = pathname.replace(/\/+$/, '') || '/'
+  const page = normalizedPathname.slice(1)
 
   if (page === 'features' || page === 'privacy' || page === 'about') {
     return <InfoPage page={page} />

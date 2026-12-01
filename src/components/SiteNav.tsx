@@ -1,4 +1,5 @@
 import { ArrowUpRight, Contrast, Github } from 'lucide-react'
+import { handleAppNavigation } from '../utils/navigation'
 
 export type InfoPageSlug = 'features' | 'privacy' | 'about'
 
@@ -12,7 +13,7 @@ export default function SiteNav({ activePage }: { activePage?: InfoPageSlug }) {
   return (
     <header className="sticky top-0 z-20 border-b border-white/10 bg-neutral-950/85 backdrop-blur-xl">
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="/" className="group flex items-center gap-2.5" aria-label="INNVERT home">
+        <a href="/" onClick={handleAppNavigation} className="group flex items-center gap-2.5" aria-label="INNVERT home">
           <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-neutral-200 transition-colors group-hover:bg-white/10">
             <Contrast className="size-4" />
           </span>
@@ -24,8 +25,9 @@ export default function SiteNav({ activePage }: { activePage?: InfoPageSlug }) {
               <li key={slug}>
                 <a
                   href={href}
+                  onClick={handleAppNavigation}
                   aria-current={activePage === slug ? 'page' : undefined}
-                  className={`rounded-full px-3 py-2 text-xs transition-colors sm:px-4 sm:text-sm ${
+                  className={`rounded-full px-3 py-2 text-xs transition-colors max-[360px]:px-2 sm:px-4 sm:text-sm ${
                     activePage === slug
                       ? ' text-white'
                       : 'text-neutral-400 hover:text-neutral-100'
