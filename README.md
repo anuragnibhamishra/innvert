@@ -14,7 +14,7 @@ INNVERT is a minimal, eye-friendly PDF reader designed to make reading more comf
 ### Getting Started
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/anuragnibhamishra/innvert
 cd innvert
 npm install
 npm run dev

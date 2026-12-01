@@ -37,7 +37,7 @@ export default function SiteNav({ activePage }: { activePage?: InfoPageSlug }) {
             ))}
           </ul>
           <a
-            href="https://github.com/innvert/innvert"
+            href="https://github.com/anuragnibhamishra/innvert"
             target="_blank"
             rel="noreferrer"
             className="ml-3 hidden items-center gap-1.5 rounded-full bg-neutral-200 px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-white sm:inline-flex"
